@@ -4,7 +4,17 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Plants Avenue</title>
-    <link rel="stylesheet" href="css/style.css" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Bootstrap Icon -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
 
     <!-- Feather Icons -->
     <script src="https://unpkg.com/feather-icons"></script>
@@ -13,154 +23,298 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+Hebrew:wght@400;600&display=swap"
       rel="stylesheet"
     />
-
-    <!-- My style -->
   </head>
-  <body>
-    <!-- Navbar start -->
-    <nav class="navbar">
-      <a href="home.html" class="navbar-logo">PlantsAvenue.</a>
 
-      <div class="navbar-nav">
-        <a href="home.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="collection.html">Collection</a>
-        <a href="contact.html">Contact</a>
-      </div>
-
-      <div class="navbar-extra">
-        <a href="#" id="search"><i data-feather="search"></i></a>
-        <a href="#" id="shopping-cart"><i data-feather="shopping-cart"></i></a>
+  <!-- Gunakan d-flex flex-column min-vh-100 agar footer nempel di bawah -->
+  <body
+    class="d-flex flex-column min-vh-100"
+    style="font-family: 'Noto Serif Hebrew', serif; background-color: #e9f4e9"
+  >
+    <!-- Navbar Start -->
+    <nav
+      class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm"
+      style="background-color: #143214"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#">PlantsAvenue.</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="collection.html">Collection</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.php">Data</a>
+            </li>
+          </ul>
+          <div class="d-flex ms-3">
+            <a href="#" class="text-white me-3"
+              ><i data-feather="search"></i
+            ></a>
+            <a href="#" class="text-white"
+              ><i data-feather="shopping-cart"></i
+            ></a>
+          </div>
+        </div>
       </div>
     </nav>
-    <!-- Navbar end -->
+    <!-- Navbar End -->
 
     <!-- Collection Section start -->
-    <section id="collection" class="collection">
-      <h2><span>Our</span> Plant <span>Collection</span></h2>
-      <p>
-        Hadirkan keindahan alam di rumahmu dengan koleksi tanaman hias terbaik
-        dari Plants Avenue. Semua tanaman kami rawat dengan penuh kasih agar
-        tumbuh subur dan siap mempercantik ruanganmu.
-      </p>
+    <section id="collection" class="py-5 bg-light text-center mt-5">
+      <div class="container">
+        <h2 class="fw-bold mb-4" style="color: #143214">
+          Our <span class="text-warning">Plants</span> Collection
+        </h2>
 
-      <div class="row">
-        <div class="collection-card">
-          <img
-            src="img/1_birdOfParadise.jpg"
-            alt="birdOfParadise"
-            class="collection-card-img"
-          />
-          <h3 class="collection-card-tittle">
-            Bird of Paradise
-            <div class="rating"><i data-feather="star"></i> 4.5</div>
-          </h3>
-          <p class="collection-card-price">IDR 420k</p>
-          <button class="btn">Add to Cart</button>
-        </div>
+        <p class="text-secondary mb-5">
+          Hadirkan keindahan alam di rumahmu dengan koleksi tanaman hias terbaik
+          dari Plants Avenue. Semua tanaman kami rawat dengan penuh kasih agar
+          tumbuh subur dan siap mempercantik ruanganmu.
+        </p>
 
-        <div class="collection-card">
-          <img
-            src="img/2_palemKentia.jpg"
-            alt="palemKentia"
-            class="collection-card-img"
-          />
-          <h3 class="collection-card-tittle">
-            Palem Kentia
-            <div class="rating"><i data-feather="star"></i> 4</div>
-          </h3>
-          <p class="collection-card-price">IDR 237k</p>
-          <button class="btn">Add to Cart</button>
-        </div>
+        <div class="row g-4">
+          <!-- Card 1 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm">
+              <img
+                src="img/1_birdOfParadise.jpg"
+                class="card-img-top"
+                alt="Bird of Paradise"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success">
+                  Bird of Paradise
+                </h5>
+                <p class="card-text text-warning mb-2">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <i class="bi bi-star"></i>
+                </p>
 
-        <div class="collection-card">
-          <img
-            src="img/3_monstera.jpg"
-            alt="monstera"
-            class="collection-card-img"
-          />
-          <h3 class="collection-card-tittle">
-            Monstera
-            <div class="rating"><i data-feather="star"></i> 4.7</div>
-          </h3>
-          <p class="collection-card-price">IDR 170k</p>
-          <button class="btn">Add to Cart</button>
-        </div>
+                <p class="card-text fw-semibold text-dark">Rp 420.000</p>
+                <button class="btn btn-success w-100">Add to Cart</button>
+              </div>
+            </div>
+          </div>
 
-        <div class="collection-card">
-          <img
-            src="img/4_snakePlant.jpg"
-            alt="snakePlant"
-            class="collection-card-img"
-          />
-          <h3 class="collection-card-tittle">
-            Snake Plant
-            <div class="rating"><i data-feather="star"></i> 4</div>
-          </h3>
-          <p class="collection-card-price">IDR 105k</p>
-          <button class="btn">Add to Cart</button>
-        </div>
+          <!-- Card 2 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm">
+              <img
+                src="img/2_palemKentia.jpg"
+                class="card-img-top"
+                alt="Palem Kentia"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success">Palem Kentia</h5>
+                <p class="card-text text-warning mb-2">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <i class="bi bi-star"></i>
+                </p>
 
-        <div class="collection-card">
-          <img
-            src="img/5_zebraHaworthia.jpg"
-            alt="zebraHaworthia"
-            class="collection-card-img"
-          />
-          <h3 class="collection-card-tittle">
-            Zebra Haworthia
-            <div class="rating"><i data-feather="star"></i> 4.5</div>
-          </h3>
-          <p class="collection-card-price">IDR 60k</p>
-          <button class="btn">Add to Cart</button>
-        </div>
+                <p class="card-text fw-semibold text-dark">Rp 237.000</p>
+                <button class="btn btn-success w-100">Add to Cart</button>
+              </div>
+            </div>
+          </div>
 
-        <div class="collection-card">
-          <img
-            src="img/6_goldenPothos.jpg"
-            alt="goldenPothos"
-            class="collection-card-img"
-          />
-          <h3 class="collection-card-tittle">
-            Golden Pothos
-            <div class="rating"><i data-feather="star"></i></div>
-          </h3>
-          <p class="collection-card-price">IDR 33k</p>
-          <button class="btn">Add to Cart</button>
+          <!-- Card 3 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm">
+              <img
+                src="img/3_monstera.jpg"
+                class="card-img-top"
+                alt="Monstera"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success">Monstera</h5>
+                <p class="card-text text-warning mb-2">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="text-dark">4.7</span>
+                </p>
+
+                <p class="card-text fw-semibold text-dark">Rp 170.000</p>
+                <button class="btn btn-success w-100">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm">
+              <img
+                src="img/4_snakePlant.jpg"
+                class="card-img-top"
+                alt="Snake Plant"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success">Snake Plant</h5>
+                <p class="card-text text-warning mb-2">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star"></i>
+                  <span class="text-dark">4.0</span>
+                </p>
+
+                <p class="card-text fw-semibold text-dark">Rp 105.000</p>
+                <button class="btn btn-success w-100">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm">
+              <img
+                src="img/5_zebraHaworthia.jpg"
+                class="card-img-top"
+                alt="Zebra Haworthia"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success">Zebra Haworthia</h5>
+                <p class="card-text text-warning mb-2">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-half"></i>
+                  <span class="text-dark">4.5</span>
+                </p>
+
+                <p class="card-text fw-semibold text-dark">Rp 60.000</p>
+                <button class="btn btn-success w-100">Add to Cart</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 6 -->
+          <div class="col-lg-4 col-md-6">
+            <div class="card h-100 shadow-sm">
+              <img
+                src="img/6_goldenPothos.jpg"
+                class="card-img-top"
+                alt="Golden Pothos"
+                style="height: 250px; object-fit: cover"
+              />
+              <div class="card-body">
+                <h5 class="card-title fw-bold text-success">Golden Pothos</h5>
+                <p class="card-text text-warning mb-2">
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star-fill"></i>
+                  <i class="bi bi-star"></i>
+                  <span class="text-dark">4.2</span>
+                </p>
+
+                <p class="card-text fw-semibold text-dark">Rp 33.000</p>
+                <button class="btn btn-success w-100">Add to Cart</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
     <!-- Collection Section end -->
-    <!-- Footer start -->
-    <footer>
-      <div class="socials">
-        <a href="https://www.instagram.com"><i data-feather="instagram"></i></a>
-        <a href="https://www.twitter.com"><i data-feather="twitter"></i></a>
-        <a href="https://www.facebook.com"><i data-feather="facebook"></i></a>
-      </div>
 
-      <div class="links">
-        <a href="home.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="collection.html">Collection</a>
-        <a href="contact.html">Contact</a>
-      </div>
+    <!-- Footer Start -->
+    <footer class="text-white py-4 mt-auto" style="background-color: #143214">
+      <div class="container">
+        <div class="row justify-content-center text-center">
+          <div class="col-12 mb-3">
+            <div class="d-flex justify-content-center mb-3">
+              <a href="https://www.instagram.com" class="text-white mx-3 fs-4">
+                <i data-feather="instagram"></i>
+              </a>
+              <a href="https://www.twitter.com" class="text-white mx-3 fs-4">
+                <i data-feather="twitter"></i>
+              </a>
+              <a href="https://www.facebook.com" class="text-white mx-3 fs-4">
+                <i data-feather="facebook"></i>
+              </a>
+            </div>
+          </div>
 
-      <div class="credit">
-        <p>created by <a href="">triskalimatu</a>. | &copy; 2025</p>
+          <div class="col-12 mb-3">
+            <nav class="d-flex justify-content-center flex-wrap">
+              <a href="home.html" class="text-white mx-2 text-decoration-none"
+                >Home</a
+              >
+              <a href="about.html" class="text-white mx-2 text-decoration-none"
+                >About</a
+              >
+              <a
+                href="collection.html"
+                class="text-white mx-2 text-decoration-none"
+                >Collection</a
+              >
+              <a
+                href="contact.html"
+                class="text-white mx-2 text-decoration-none"
+                >Contact</a
+              >
+            </nav>
+          </div>
+
+          <div class="col-12">
+            <p class="mb-0">
+              Created by
+              <a href="#" class="fw-bold text-warning text-decoration-none"
+                >triskalimatu</a
+              >
+              | &copy; 2025
+            </p>
+          </div>
+        </div>
       </div>
     </footer>
-    <!-- Footer end -->
+    <!-- Footer End -->
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- Feather Icons -->
     <script>
       feather.replace();
     </script>
-
-    <!-- My Javascript-->
-    <script src="js/script.js"></script>
   </body>
 </html>

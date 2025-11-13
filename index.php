@@ -1,110 +1,119 @@
 <?php
-// --- KONFIGURASI KONEKSI POSTGRESQL ---
-$host = 'localhost';
-$port = '5432';
-$dbname = 'db_plantsavenue';  // ganti sesuai nama database kamu
-$user = 'postgres';
-$pass = 'Triskapostgre20#';
+require __DIR__ . '/koneksi.php';
 
-// Membuat koneksi
-$conn = pg_connect("host=$host port=$port dbname=$dbname user=$user password=$pass");
-if (!$conn) {
-    die('Koneksi gagal: ' . pg_last_error());
-}
+$res = q('SELECT id, nama, harga, to_char(created_at, \'YYYY-MM-DD HH24:MI\') AS created_at
+          FROM public.tanaman
+          ORDER BY id DESC');
+$rows = pg_fetch_all($res) ?: [];
 
-// Set encoding UTF-8
-pg_set_client_encoding($conn, 'UTF8');
-
-// Ambil data dari tabel coba_plants
-$sql = 'SELECT 
-            "ID" AS "id",
-            "Name" AS "nama_tanaman",
-            "Price" AS "harga"
-        FROM "collection"
-        ORDER BY "ID" ASC';
-
-$result = pg_query($conn, $sql);
-if (!$result) {
-    die('Query gagal: ' . pg_last_error($conn));
+session_start();
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php?error=' . urlencode('Silakan login terlebih dahulu.'));
+    exit;
 }
 ?>
 
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Daftar Tanaman Hias</title>
-
-    <style>
-        body {
-            font-family: "Noto Serif Hebrew";
-            background-color: #e9f4e9;
-            margin: 0;
-            padding: 0;
-            color: #333;
-        }
-
-        h1 {
-            text-align: center;
-            padding: 20px;
-            color: #143214;
-        }
-
-        table {
-            width: 80%;
-            margin: 20px auto;
-            border-collapse: collapse;
-            background-color: #fff;
-        }
-
-        th, td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
-
-        th {
-            background-color: #456645;
-            color: #fff;
-        }
-    </style>
-
+  <meta charset="utf-8">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <title>Data Tanaman (PHP + PostgreSQL)</title>
 </head>
-<body>
-    <h1>Daftar Tanaman Hias</h1>
-    <table border="1" cellpadding="10" cellspacing="0">
-        <tr>
-            <th>No.</th>
+
+<body class="bg-light text-dark" style="font-family: 'Noto Serif Hebrew', serif;">
+  <!-- Navbar start -->
+  <nav
+      class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm"
+      style="background-color: #143214"
+    >
+      <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="#">PlantsAvenue.</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div
+          class="collapse navbar-collapse justify-content-center"
+          id="navbarNav"
+        >
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="home.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">About</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="collection.html">Collection</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="contact.html">Contact</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="index.php">Data</a>
+            </li>
+          </ul>
+        <a class="btn btn-danger btn-sm" href="logout.php">Logout</a>
+      </div>
+    </div>
+  </nav>
+  <!-- Navbar end -->
+
+  <main class="container mt-5 pt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 mt-5">
+      <h1 class="fw-bold fs-3 text-success">Data Tanaman</h1>
+      <a  class="btn btn-primary" href="create.php">+ Tambah Tanaman</a>
+    </div>
+
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table table-striped table-hover align-middle mb-5">
+        <thead class="table-success">
+          <tr>
+            <th>No</th>
             <th>ID</th>
             <th>Nama Tanaman</th>
-            <th>Harga</th>
+            <th>Harga (Rp)</th>
+            <th>Dibuat</th>
             <th>Aksi</th>
-        </tr>
+          </tr>
+        </thead>
+        <tbody>
+          <?php if (!$rows): ?>
+            <tr><td colspan="6" class="text-center py-4">Belum ada data.</td></tr>
+          <?php else: 
+            $no = 1;
+            foreach ($rows as $r): ?>
+              <tr>
+                <td><?= $no++ ?></td>
+                <td><?= htmlspecialchars($r['id']) ?></td>
+                <td><?= htmlspecialchars($r['nama']) ?></td>
+                <td><?= ($r['harga'] !== null && $r['harga'] !== '') ? number_format($r['harga'], 0, ',', '.') : '' ?></td>
+                <td><?= htmlspecialchars($r['created_at']) ?></td>
+                <td>
+                  <div class="d-flex gap-2">
+                    <a class="btn btn-warning btn-sm" href="edit.php?id=<?= urlencode($r['id']) ?>">Ubah</a>
+                    <a href="#" class="btn btn-danger btn-sm" 
+                      onclick="if(confirm('Hapus data ini?')) { 
+                        document.getElementById('deleteForm<?= $r['id'] ?>').submit(); 
+                      }">Hapus</a>
+                    <form id="deleteForm<?= $r['id'] ?>" action="delete.php" method="post" class="d-none">
+                      <input type="hidden" name="id" value="<?= htmlspecialchars($r['id']) ?>">
+                    </form>
+                  </div>
+                </td>
+              </tr>
+          <?php endforeach; endif; ?>
+        </tbody>
+      </table>
+    </div>
+  </main>
 
-        <?php 
-        $i = 1; 
-        while ($row = pg_fetch_assoc($result)): 
-        ?>
-        <tr>
-            <td><?= $i; ?></td>
-            <td><?= str_pad($row["id"], 3, "0", STR_PAD_LEFT); ?></td>
-            <td><?= htmlspecialchars($row["nama_tanaman"], ENT_QUOTES, 'UTF-8'); ?></td>
-            <td>IDR <?= number_format($row["harga"]); ?></td>
-            <td>
-                <a href="#">Edit</a>
-                <a href="#">Hapus</a>
-            </td>
-        </tr>
-        <?php 
-        $i++; 
-        endwhile; 
-        ?>
-    </table>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
-<?php
-pg_free_result($result);
-pg_close($conn);
-?>
